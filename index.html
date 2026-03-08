@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exporing - Leading Exhibition Stand Design and Construction Company in India">
+    <title>Exporing | Award Winning Exhibition Design</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Home Specific Styles */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.9)), url('assets/img/hero.png') center/cover;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        .hero-title span {
+            color: var(--primary-accent);
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.4s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-muted);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+            40% {transform: translateY(-20px) translateX(-50%);}
+            60% {transform: translateY(-10px) translateX(-50%);}
+        }
+
+        /* Achievements Banner */
+        .stats-banner {
+            background-color: var(--bg-card);
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            color: var(--primary-accent);
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Services Preview */
+        .services-preview {
+            background-color: var(--bg-dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--glass-border);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            background: var(--bg-card-hover);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-link {
+            color: var(--primary-accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-link i {
+            transition: transform var(--transition-fast);
+        }
+
+        .service-card:hover .service-link i {
+            transform: translateX(5px);
+        }
+
+        /* Projects Preview */
+        .projects-preview {
+            background-color: var(--bg-card);
+            padding: var(--section-padding) 0;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            cursor: pointer;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.2) 50%, rgba(10,10,10,0) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2.5rem;
+            opacity: 0.8;
+            transition: opacity var(--transition-smooth);
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        .project-card:hover .project-overlay {
+             opacity: 1;
+        }
+
+        .project-tag {
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease 0.1s;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease 0.2s;
+        }
+
+        .project-card:hover .project-tag,
+        .project-card:hover .project-title {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .view-all-container {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 992px) {
+            .hero-title { font-size: 4rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 3rem; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                EXPORING
+                <span>Thorough Professional</span>
+            </a>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-content">
+            <span class="section-subtitle">Creativity • Innovation • Fabrication</span>
+            <h1 class="hero-title">Elevating <span>Exhibitions.</span></h1>
+            <p class="hero-desc">We share your dreams. A leading exhibition stand design and construction company in India, crafting impeccable experiences through cutting-edge design and modern technology.</p>
+            <div class="hero-actions">
+                <a href="projects.html" class="btn btn-primary">View Portfolio</a>
+                <a href="contact.html" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+        <a href="#about-preview" class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </header>
+
+    <!-- Stats Banner -->
+    <div class="stats-banner animate-on-scroll">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <h3>2012</h3>
+                <p>Established</p>
+            </div>
+            <div class="stat-item">
+                <h3>100+</h3>
+                <p>Projects Delivered</p>
+            </div>
+            <div class="stat-item">
+                <h3>#1</h3>
+                <p>Award Winning Design</p>
+            </div>
+            <div class="stat-item">
+                <h3>Pan-India</h3>
+                <p>Network & Vendors</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Preview Section -->
+    <section id="about-preview" class="container" style="display: flex; align-items: center; gap: 4rem; padding: 100px 5%;">
+        <div class="about-text animate-on-scroll" style="flex: 1;">
+            <span class="section-subtitle">Who We Are</span>
+            <h2 class="section-title">The Next Big Thing in Exhibit Solutions</h2>
+            <p class="text-muted" style="margin-bottom: 1.5rem; font-size: 1.1rem;">
+                Since our inception in 2012, Exporing™ has carved a niche in the market with custom booth designing and fabrication services. We visualize new trends and become market leaders to give you an impeccable experience.
+            </p>
+            <p class="text-muted" style="margin-bottom: 2.5rem;">
+                We have an in-house creative team for conceptualization and a robust production unit for flawless installation across India. Everything we do is driven by customer needs and a true passion for winning.
+            </p>
+            <a href="about.html" class="btn btn-outline">Discover Our Story</a>
+        </div>
+        <div class="about-img-wrapper animate-on-scroll" style="flex: 1; border-radius: 8px; overflow: hidden; position: relative;">
+            <div style="position: absolute; inset: 0; background: var(--primary-accent); opacity: 0.2; mix-blend-mode: overlay; z-index: 1;"></div>
+            <img src="assets/img/about.png" alt="Exporing Office" style="width: 100%; height: auto; object-fit: cover; display: block; filter: contrast(1.1);">
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="services-preview">
+        <div class="container animate-on-scroll">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <span class="section-subtitle">What We Do</span>
+                <h2 class="section-title">Complete Branding Solutions</h2>
+                <p class="text-muted">A one-stop solution for your advertising needs, delivering stunning and cost-effective out-of-the-box results.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll">
+                    <i class="fas fa-cube service-icon"></i>
+                    <h3>Exhibition Stalls</h3>
+                    <p>Custom 3D stand design, planning, and world-class in-house fabrication ensuring your brand attracts the most attention.</p>
+                    <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card animate-on-scroll" style="transition-delay: 0.1s;">
+                    <i class="fas fa-print service-icon"></i>
+                    <h3>Printing & Merchandising</h3>
+                    <p>High-quality digital printing, display stands, brochures, and commercial merchandise perfectly aligned with your branding.</p>
+                    <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card animate-on-scroll" style="transition-delay: 0.2s;">
+                    <i class="fas fa-lightbulb service-icon"></i>
+                    <h3>Events & Branding</h3>
+                    <p>End-to-end event execution, set design, corporate presentations, and comprehensive overall brand identity solutions.</p>
+                    <a href="services.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Portfolio Preview -->
+    <section class="projects-preview">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;" class="animate-on-scroll">
+                <div>
+                    <span class="section-subtitle">Our Achievements</span>
+                    <h2 class="section-title">Showcase of Excellence</h2>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card animate-on-scroll" onclick="window.location.href='projects.html'">
+                    <img src="assets/img/project_satte.png" alt="Malaysia Tourism SATTE" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-tag">Travel & Tourism • 396 Sq. mt.</span>
+                        <h3 class="project-title">Malaysia Tourism at SATTE</h3>
+                    </div>
+                </div>
+                
+                <div class="project-card animate-on-scroll" onclick="window.location.href='projects.html'" style="transition-delay: 0.2s;">
+                    <!-- Re-using hero image as a placeholder for a second project just to populate the grid visually -->
+                    <img src="assets/img/hero.png" alt="ACE TECH Award Winning Design" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-tag">Award Winner • Architecture</span>
+                        <h3 class="project-title">ACE TECH Exhibition Design</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-all-container animate-on-scroll">
+                <a href="projects.html" class="btn btn-outline">View Complete Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">EXPORING<span>Thorough Professional</span></a>
+                    <p class="footer-desc">Creativity • Innovation • Fabrication • Printing. We offer global-standard exhibition aesthetics and pan-India flawless execution.</p>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="about.html">About Us</a>
+                        <a href="services.html">Our Services</a>
+                        <a href="projects.html">Portfolio & Projects</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Our Services</h4>
+                    <div class="footer-links">
+                        <a href="services.html">Exhibitions Stand Design</a>
+                        <a href="services.html">Stall Fabrication</a>
+                        <a href="services.html">Events Management</a>
+                        <a href="services.html">Retail Merchandising</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Get In Touch</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Plot No E-13 Sec A-7, Part 1, Trans Delhi Signature City, Loni Road Ghaziabad, UP, 201102</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+91 99999 02298<br>+91 97111 10272</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@exporing.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Exporing Pvt. Ltd. | All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

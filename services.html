@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Exporing</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 1)), url('assets/img/project_satte.png') center/cover;
+            text-align: center;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .service-row {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            background: var(--bg-card);
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .service-row:hover {
+            border-color: var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .service-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .service-img {
+            flex: 1;
+            min-height: 400px;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .service-content {
+            flex: 1;
+            padding: 3rem;
+        }
+
+        .service-icon-large {
+            font-size: 3rem;
+            color: var(--primary-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .service-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .service-features li {
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-features i {
+            color: var(--primary-accent);
+        }
+
+        @media (max-width: 900px) {
+            .service-row, .service-row.reverse { flex-direction: column; }
+            .service-img { width: 100%; min-height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">EXPORING<span>Thorough Professional</span></a>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link active">Services</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="page-title animate-on-scroll">Our <span>Services.</span></h1>
+            <p class="text-muted animate-on-scroll">Providing complete advertising, printing and merchandising solutions for all businesses.</p>
+        </div>
+    </header>
+
+    <section class="container">
+        <div class="service-list">
+            
+            <div class="service-row animate-on-scroll">
+                <div class="service-img" style="background-image: url('assets/img/hero.png');"></div>
+                <div class="service-content">
+                    <i class="fas fa-cube service-icon-large"></i>
+                    <h3>Exhibition Stalls</h3>
+                    <p>We craft breathtaking and functional exhibition stands that physically manifest your brand identity. With our in-house conceptualization and fabrication units, we ensure flawless execution designed to captivate your audience.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> 3D Stand Design</li>
+                        <li><i class="fas fa-check"></i> In-house Fabrication</li>
+                        <li><i class="fas fa-check"></i> On-site Installation</li>
+                        <li><i class="fas fa-check"></i> Audio / Visual Tech</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-row reverse animate-on-scroll">
+                <div class="service-img" style="background-image: url('assets/img/project_satte.png');"></div>
+                <div class="service-content">
+                    <i class="fas fa-print service-icon-large"></i>
+                    <h3>Printing & Merchandising</h3>
+                    <p>Elevate your brand presence with our premium printing resolutions. From high-quality digital prints to intricate letter cutouts and display stands, we create merchandise that leaves a lasting impression.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Digital Posters</li>
+                        <li><i class="fas fa-check"></i> Display Stands</li>
+                        <li><i class="fas fa-check"></i> Brochures & Folders</li>
+                        <li><i class="fas fa-check"></i> LED Boards</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-row animate-on-scroll">
+                <div class="service-img" style="background-image: url('assets/img/about.png'); filter: grayscale(50%);"></div>
+                <div class="service-content">
+                    <i class="fas fa-paint-brush service-icon-large"></i>
+                    <h3>Complete Branding</h3>
+                    <p>EXPORING™ offers overall branding solutions spanning web design, corporate presentations, branding, interior design, and end-to-end event execution to promote maximum brand visibility.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Stage Backdrops</li>
+                        <li><i class="fas fa-check"></i> Trophies & Badges</li>
+                        <li><i class="fas fa-check"></i> Corporate Presentations</li>
+                        <li><i class="fas fa-check"></i> Web Design</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+                <p>&copy; 2026 Exporing Pvt. Ltd. | All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

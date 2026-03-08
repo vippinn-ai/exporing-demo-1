@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Exporing</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 1)), url('assets/img/about.png') center/cover;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        
+        .core-values {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+        }
+        
+        .value-card h4 {
+            color: var(--primary-accent);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .about-content { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .core-values { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">EXPORING<span>Thorough Professional</span></a>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link active">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="page-title">About <span>Exporing.</span></h1>
+            <p class="text-muted">Discover our journey of crafting impeccable experiences since 2012.</p>
+        </div>
+    </header>
+
+    <section class="container">
+        <div class="about-content animate-on-scroll">
+            <div class="about-text">
+                <span class="section-subtitle">Our Story</span>
+                <h2 class="section-title">A Vision of Excellence</h2>
+                <p>Exporing Pvt. Ltd. is a leading Exhibition Stand design and construction company based in India. Ever since its inception in the year 2012, the company developed with core strength, has always ensured an impeccable experience to its clients.</p>
+                <p>The company has carved a niche in the market with its custom booth designing and fabrication services. Use of modern technology and expertise have always been the major strengths of Exporing.</p>
+                <p>We share your dreams – There's a bit of innovation in everything we do! We assist brands personify themselves in a manner that their customers can identify with. With comprehensive networks of established partners around the globe, we provide design and execution for exhibition stalls, retail merchandising units and events.</p>
+            </div>
+            <div>
+                <img src="assets/img/about.png" alt="Exporing Creativity" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-subtle);">
+            </div>
+        </div>
+
+        <div class="animate-on-scroll">
+            <span class="section-subtitle">Why Go With Exporing?</span>
+            <h2 class="section-title" style="margin-bottom: 2rem;">Our Core Approach</h2>
+            
+            <div class="core-values">
+                <div class="value-card">
+                    <h4>Customer Focus</h4>
+                    <p class="text-muted">Everything we do is driven by customer needs. We have a passion for understanding and exceeding our customers' expectations and are committed to providing demonstrably superior products.</p>
+                </div>
+                <div class="value-card">
+                    <h4>Passion for Winning</h4>
+                    <p class="text-muted">We strive for excellence and plan ahead to tide over obstacles. Our highly valued customers have promoted us to an apex niche of professionalism.</p>
+                </div>
+                <div class="value-card">
+                    <h4>In-House Capabilities</h4>
+                    <p class="text-muted">We feature an in-house creative team for conceptualization and an in-house production unit for flawless installation, avoiding third-party delays.</p>
+                </div>
+                <div class="value-card">
+                    <h4>Pan-India Network</h4>
+                    <p class="text-muted">A wide networking footprint with vendors across India (Mumbai, Kolkata, Delhi, Bangalore, Chennai, Ahmedabad) ensuring seamless execution anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+                <p>&copy; 2026 Exporing Pvt. Ltd. | All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

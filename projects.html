@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects Portfolio | Exporing</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 1)), url('assets/img/hero.png') center/cover;
+            text-align: center;
+        }
+
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--font-heading);
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-accent);
+            border-color: var(--primary-accent);
+            color: #fff;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity var(--transition-smooth);
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+        }
+
+        .portfolio-overlay p {
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.2s;
+        }
+
+        .portfolio-item:hover h4, .portfolio-item:hover p {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+            .portfolio-filters { flex-wrap: wrap; }
+        }
+        @media (max-width: 600px) {
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">EXPORING<span>Thorough Professional</span></a>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="projects.html" class="nav-link active">Projects</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="page-title animate-on-scroll">Our <span>Projects.</span></h1>
+            <p class="text-muted animate-on-scroll">Showcasing the pinnacle of exhibition design and execution.</p>
+        </div>
+    </header>
+
+    <section class="container" style="padding-top: 50px;">
+        <div class="portfolio-filters animate-on-scroll">
+            <button class="filter-btn active">All Projects</button>
+            <button class="filter-btn">Exhibitions (India)</button>
+            <button class="filter-btn">International Exhibits</button>
+            <button class="filter-btn">Award Winners</button>
+        </div>
+
+        <div class="portfolio-grid animate-on-scroll">
+            
+            <div class="portfolio-item">
+                <img src="assets/img/project_satte.png" alt="Malaysia Tourism" class="portfolio-img">
+                <div class="portfolio-overlay">
+                    <h4>Malaysia Tourism at SATTE</h4>
+                    <p>396 Sq. mt. Stall | Travel & Tourism</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="assets/img/hero.png" alt="ACE TECH Award" class="portfolio-img">
+                <div class="portfolio-overlay">
+                    <h4>ACE TECH Exhibition</h4>
+                    <p>Award-Winning Stand Design</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="assets/img/about.png" alt="Corporate Event" class="portfolio-img">
+                <div class="portfolio-overlay">
+                    <h4>Rocksport Challenge</h4>
+                    <p>Event Backdrops & Merchandising</p>
+                </div>
+            </div>
+
+             <!-- Duplicated placeholders to fill the grid -->
+            <div class="portfolio-item">
+                <img src="assets/img/hero.png" alt="Custom Stall" class="portfolio-img" style="filter: hue-rotate(45deg);">
+                <div class="portfolio-overlay">
+                    <h4>Arihant Group Showcase</h4>
+                    <p>Real Estate & Construction</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="assets/img/project_satte.png" alt="Tourism Stand" class="portfolio-img" style="filter: brightness(0.8);">
+                <div class="portfolio-overlay">
+                    <h4>International Tourism Expo</h4>
+                    <p>Wi-Fi Connected Smart Stall</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="assets/img/about.png" alt="Corporate Booth" class="portfolio-img" style="filter: grayscale(100%);">
+                <div class="portfolio-overlay">
+                    <h4>Corporate Identity Rollout</h4>
+                    <p>Complete Branding Solution</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+                <p>&copy; 2026 Exporing Pvt. Ltd. | All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
